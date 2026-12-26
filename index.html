@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>성탄절에는 친해지길 바래!</title>
+<meta name="claude:search" content="한국어 비주얼 노벨 게임. 눈 오는 산장에 갇힌 두 캐릭터가 크리스마스 트리 오너먼트를 찾는 이야기로, 대사를 클릭해 넘기고 방을 좌우로 둘러보며 물건을 조사하고 선택지에 따라 세 가지 엔딩을 본다. 설정에서 한국어와 영어를 바꿀 수 있다. 따뜻하게 채색된 산장 거실, 주방, 창고, 2층을 돌아다닌다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="frame"><main id="stage" data-mode="title">
+
+  <!-- 배경과 탐색 구역 (js/world.js, images/bg) -->
+  <div id="world">
+    <div id="bg"></div>
+    <div id="fx"></div>
+    <div id="props"></div>
+    <div id="spots"></div>
+  </div>
+
+  <!-- 대화할 때 배경 흐림 -->
+  <div id="blur"></div>
+  <!-- 장소를 옮길 때 잠깐 덮는 검은 화면 -->
+  <div id="veil"></div>
+
+  <!-- 캐릭터 728 x 1000 (축소 612.07 x 840.75) -->
+  <div class="char" id="mi"></div>
+  <div class="char" id="ja"></div>
+
+  <!-- 채팅 409 x 842 -->
+  <div id="chat"></div>
+
+  <!-- 대화창 1445 x 264 -->
+  <div id="name"></div>
+  <div id="dialog"><p id="text"></p></div>
+
+  <!-- 소품·오너먼트 418 x 418 -->
+  <div id="items"></div>
+
+  <!-- 전체 일러스트 1920 x 1080 -->
+  <div id="cg"></div>
+
+  <!-- 검은 화면 (진엔딩 마지막 글) -->
+  <div id="black"></div>
+
+  <!-- 선택지 -->
+  <div id="choice"><div id="question"></div><div id="answers"></div></div>
+
+  <div id="hud">
+    <button id="bSet" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="4.4"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(0 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(45 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(90 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(135 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(180 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(225 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(270 12 12)"/><rect x="9.9" y="1.6" width="4.2" height="4.6" rx=".9" transform="rotate(315 12 12)"/></svg></button>
+    <button id="bSnd" aria-label="소리 켜고 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="on" d="M15 8.5a4.5 4.5 0 010 7M17.5 5.5a8.5 8.5 0 010 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span id="speed"><button id="bAuto" aria-pressed="false" data-t="auto">자동넘김</button><button id="bFast" aria-pressed="false" data-t="fast">2배속</button></span>
+  </div>
+
+  <div id="find"><span id="goal"></span></div>
+  <button id="bTurn" aria-label="Space"></button>
+
+  <!-- 시작 화면: 눈과 눈사람은 js/title.js -->
+  <section id="title">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <img id="deco" src="images/ui/title_deco.png" alt=""><img id="logo" src="images/ui/title_text.png" alt="">
+    <h1></h1>
+    <button id="bStart" class="tagbtn" data-t="start">시작하기</button><button id="bCont" class="tagbtn" data-t="cont" hidden>이어하기</button>
+  </section>
+
+  <section id="guide" class="over"><h2 data-t="guide">게임 조작법 안내</h2>
+    <ul>
+      <li><svg viewBox="0 0 80 100"><rect x="14" y="6" width="52" height="88" rx="26"/><path d="M40 24v16"/></svg><b data-t="g1">주변을 둘러봐요!</b><span data-t="g1t"></span></li>
+      <li><svg viewBox="0 0 80 100"><circle cx="38" cy="38" r="26"/><path d="M50 62l16 28"/></svg><b data-t="g2">무언가 있을 것 같아요!</b><span data-t="g2t"></span></li>
+      <li><svg viewBox="0 0 120 100"><rect x="6" y="30" width="108" height="40" rx="8"/><path d="M40 52v6h40v-6"/></svg><b data-t="g3">뒤를 돌아봐요!</b><span data-t="g3t"></span></li>
+    </ul><button id="bGuide" data-t="ok">알겠어요</button></section>
+
+  <section id="settings" class="over"><h2 data-t="settings">설정</h2>
+    <div class="row"><span data-t="lang">언어</span><span id="langs"><button data-lang="ko" lang="ko" aria-pressed="true">한국어</button><button data-lang="en" lang="en" aria-pressed="false">English</button></span></div>
+    <label><span data-t="vol">소리 크기</span><input id="rVol" type="range" min="0" max="100" value="60"></label>
+    <label><span data-t="txt">글자 속도</span><input id="rTxt" type="range" min="10" max="70" value="45"></label>
+    <p id="keys" data-t="keys"></p>
+    <div class="btns"><button id="bFull" data-t="full">전체 화면</button><button id="bHome" data-t="home">처음 화면으로</button><button id="bClose" data-t="close">닫기</button></div></section>
+
+  <!-- 엔딩: Enter 로 메인 화면, 개발자의 말은 눌러서 확인 -->
+  <section id="end" class="over"><p id="endKind"></p><h2 id="endName"></h2><button id="bAgain" data-t="again">Enter를 눌러 메인으로 가기</button>
+    <div id="notes"><button id="bNote" data-t="note">개발자의 말</button><button id="bAuthor" data-t="author">작가의 말</button><button id="bCredit" data-t="credit">크레딧</button></div>
+    <div id="note" tabindex="-1" hidden><div class="pic"></div><div class="arts"></div><div class="shade"></div><button id="bBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3></h3><div class="body" tabindex="0"><p></p></div></div></section>
+
+  <!-- 명령어 창: Cmd+Shift+Space (윈도우는 Ctrl+Shift+Space) -->
+  <div id="cmd" role="dialog" aria-modal="true" hidden><label for="cmdIn" data-t="cmd">명령어</label><input id="cmdIn" autocomplete="off" autocapitalize="off" spellcheck="false"><p id="cmdMsg" aria-live="polite"></p>
+    <div id="cmdList"></div></div>
+
+  <div id="skip" hidden><span data-t="skip">엔딩 바로가기</span><button data-e="ending_bad">Bad</button><button data-e="ending_good">Good</button><button data-e="ending_true">True</button></div>
+</main></div>
+<p id="turn" data-t="portrait">휴대폰을 가로로 돌리면 크게 볼 수 있어요.</p>
+<script src="js/config.js"></script>
+<script src="js/world.js"></script>
+<script src="js/script.js"></script>
+<script src="js/script_en.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/title.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Netlify 용: 한 번 받은 그림을 매번 다시 확인하지 않게 하루 동안 저장
+/images/*
+  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=86400
+/sounds/*
+  Cache-Control: public, max-age=86400
